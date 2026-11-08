@@ -32,6 +32,7 @@ type Request = {
 
 const C = {
   cream: '#FBF4F6',
+  aubergine: '#140E14',
   deepPlum: '#2A1424',
   body: '#5A4152',
   rojo: '#C41840',
@@ -91,7 +92,7 @@ export default function App() {
 
   return (
     <SafeAreaProvider>
-      <StatusBar style="dark" />
+      <StatusBar style="light" />
       <SafeAreaView style={styles.screen} edges={['top', 'left', 'right']}>
         {failed ? (
           <View style={styles.offline}>
@@ -134,7 +135,8 @@ export default function App() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: C.cream },
+  // Aubergine behind the status bar, so it runs into the web app's dark top instead of a cream strip.
+  screen: { flex: 1, backgroundColor: C.aubergine },
   offline: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 32, gap: 12, backgroundColor: C.cream },
   title: { fontSize: 32, color: C.deepPlum, fontFamily: 'InstrumentSerif-Regular', textAlign: 'center' },
   body: { fontSize: 16, color: C.body, fontFamily: 'Outfit-Regular', textAlign: 'center' },
